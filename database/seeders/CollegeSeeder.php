@@ -9,10 +9,20 @@ class CollegeSeeder extends Seeder
 {
     public function run(): void
     {
-        foreach (range(1, 7) as $index) {
+        $colleges = [
+            'COL-01' => 'วิทยาลัยเทคนิคระนอง',
+            'COL-02' => 'วิทยาลัยเทคนิคพังงา',
+            'COL-03' => 'วิทยาลัยเทคนิคภูเก็ต',
+            'COL-04' => 'วิทยาลัยอาชีวศึกษาภูเก็ต',
+            'COL-05' => 'วิทยาลัยเทคนิคกระบี่',
+            'COL-06' => 'วิทยาลัยเทคนิคตรัง',
+            'COL-07' => 'วิทยาลัยการอาชีพตรัง',
+        ];
+
+        foreach ($colleges as $code => $name) {
             College::firstOrCreate(
-                ['code' => 'COL-0'.$index],
-                ['name' => 'College '.$index]
+                ['code' => $code],
+                ['name' => $name]
             );
         }
     }
