@@ -15,6 +15,17 @@
                     <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                         {{ __('Dashboard') }}
                     </x-nav-link>
+                    @if(auth()->user()->role === 'graduate_voc_director')
+                        <x-nav-link :href="route('admin.colleges.index')" :active="request()->routeIs('admin.colleges.*')">
+                            {{ __('จัดการวิทยาลัย') }}
+                        </x-nav-link>
+                        <x-nav-link :href="route('admin.departments.index')" :active="request()->routeIs('admin.departments.*')">
+                            {{ __('จัดการสาขาวิชา') }}
+                        </x-nav-link>
+                        <x-nav-link :href="route('admin.programs.index')" :active="request()->routeIs('admin.programs.*')">
+                            {{ __('จัดการหลักสูตร') }}
+                        </x-nav-link>
+                    @endif
                 </div>
             </div>
 
@@ -70,6 +81,17 @@
             <x-responsive-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                 {{ __('Dashboard') }}
             </x-responsive-nav-link>
+            @if(auth()->user()->role === 'graduate_voc_director')
+                <x-responsive-nav-link :href="route('admin.colleges.index')" :active="request()->routeIs('admin.colleges.*')">
+                    {{ __('จัดการวิทยาลัย') }}
+                </x-responsive-nav-link>
+                <x-responsive-nav-link :href="route('admin.departments.index')" :active="request()->routeIs('admin.departments.*')">
+                    {{ __('จัดการสาขาวิชา') }}
+                </x-responsive-nav-link>
+                <x-responsive-nav-link :href="route('admin.programs.index')" :active="request()->routeIs('admin.programs.*')">
+                    {{ __('จัดการหลักสูตร') }}
+                </x-responsive-nav-link>
+            @endif
         </div>
 
         <!-- Responsive Settings Options -->

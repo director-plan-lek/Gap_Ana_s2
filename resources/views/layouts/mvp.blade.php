@@ -16,6 +16,11 @@
             @if(in_array(auth()->user()->role, ['system_admin', 'college_admin']))
                 <a class="btn btn-sm btn-outline-light" href="{{ route('admin.index') }}">Admin</a>
             @endif
+            @if(auth()->user()->role === 'graduate_voc_director')
+                <a class="btn btn-sm btn-outline-light" href="{{ route('admin.colleges.index') }}">วิทยาลัย</a>
+                <a class="btn btn-sm btn-outline-light" href="{{ route('admin.departments.index') }}">สาขาวิชา</a>
+                <a class="btn btn-sm btn-outline-light" href="{{ route('admin.programs.index') }}">หลักสูตร</a>
+            @endif
             <form method="POST" action="{{ route('logout') }}">
                 @csrf
                 <button class="btn btn-sm btn-warning">Logout</button>
