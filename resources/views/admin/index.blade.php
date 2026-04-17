@@ -6,7 +6,7 @@
     <div class="col-md-6">
         <div class="card p-3">
             <h6>เพิ่มวิทยาลัย</h6>
-            <form method="POST" action="{{ route('admin.colleges.store') }}">@csrf
+            <form method="POST" action="{{ route('admin.setup.colleges.store') }}">@csrf
                 <input class="form-control mb-2" name="code" placeholder="COL-01" required>
                 <input class="form-control mb-2" name="name" placeholder="College name" required>
                 <button class="btn btn-primary btn-sm">Save</button>
@@ -16,7 +16,7 @@
     <div class="col-md-6">
         <div class="card p-3">
             <h6>เพิ่มแผนก</h6>
-            <form method="POST" action="{{ route('admin.departments.store') }}">@csrf
+            <form method="POST" action="{{ route('admin.setup.departments.store') }}">@csrf
                 <select class="form-select mb-2" name="college_id" required>
                     @foreach($colleges as $college)<option value="{{ $college->id }}">{{ $college->name }}</option>@endforeach
                 </select>
@@ -28,7 +28,7 @@
     <div class="col-md-6">
         <div class="card p-3">
             <h6>เพิ่มหลักสูตร</h6>
-            <form method="POST" action="{{ route('admin.programs.store') }}">@csrf
+            <form method="POST" action="{{ route('admin.setup.programs.store') }}">@csrf
                 <select class="form-select mb-2" name="department_id" required>
                     @foreach($departments as $department)<option value="{{ $department->id }}">{{ $department->name }}</option>@endforeach
                 </select>
@@ -41,7 +41,7 @@
     <div class="col-md-6">
         <div class="card p-3">
             <h6>เพิ่มผู้ใช้</h6>
-            <form method="POST" action="{{ route('admin.users.store') }}">@csrf
+            <form method="POST" action="{{ route('admin.setup.users.store') }}">@csrf
                 <input class="form-control mb-2" name="name" placeholder="Name" required>
                 <input class="form-control mb-2" name="email" type="email" placeholder="Email" required>
                 <input class="form-control mb-2" name="password" type="password" placeholder="Password" required>

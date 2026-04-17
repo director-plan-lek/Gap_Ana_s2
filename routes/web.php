@@ -1,6 +1,9 @@
 <?php
 
 use App\Http\Controllers\AdminController;
+use App\Http\Controllers\Admin\CollegeController;
+use App\Http\Controllers\Admin\DepartmentController;
+use App\Http\Controllers\Admin\ProgramController;
 use App\Http\Controllers\ApprovalController;
 use App\Http\Controllers\AssessmentController;
 use App\Http\Controllers\DashboardController;
@@ -21,10 +24,16 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
     Route::get('/admin', [AdminController::class, 'index'])->middleware('role:system_admin,college_admin')->name('admin.index');
-    Route::post('/admin/colleges', [AdminController::class, 'storeCollege'])->middleware('role:system_admin')->name('admin.colleges.store');
-    Route::post('/admin/departments', [AdminController::class, 'storeDepartment'])->middleware('role:system_admin,college_admin')->name('admin.departments.store');
-    Route::post('/admin/programs', [AdminController::class, 'storeProgram'])->middleware('role:system_admin,college_admin')->name('admin.programs.store');
-    Route::post('/admin/users', [AdminController::class, 'storeUser'])->middleware('role:system_admin,college_admin')->name('admin.users.store');
+    Route::post('/admin/setup/colleges', [AdminController::class, 'storeCollege'])->middleware('role:system_admin')->name('admin.setup.colleges.store');
+    Route::post('/admin/setup/departments', [AdminController::class, 'storeDepartment'])->middleware('role:system_admin,college_admin')->name('admin.setup.departments.store');
+    Route::post('/admin/setup/programs', [AdminController::class, 'storeProgram'])->middleware('role:system_admin,college_admin')->name('admin.setup.programs.store');
+    Route::post('/admin/setup/users', [AdminController::class, 'storeUser'])->middleware('role:system_admin,college_admin')->name('admin.setup.users.store');
+
+    Route::prefix('admin')->name('admin.')->middleware('role:graduate_voc_director')->group(function () {
+        Route::resource('colleges', CollegeController::class)->except(['show', 'destroy']);
+        Route::resource('departments', DepartmentController::class)->except(['show']);
+        Route::resource('programs', ProgramController::class)->except(['show', 'destroy']);
+    });
 
     Route::get('/assessments', [AssessmentController::class, 'index'])->name('assessments.index');
     Route::get('/assessments/create', [AssessmentController::class, 'create'])->name('assessments.create');
